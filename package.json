@@ -1,0 +1,22 @@
+{
+  "name": "password_manager_electron",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron --trace-warnings ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^41.3.0"
+  },
+  "dependencies": {
+    "cryptography": "^1.2.3",
+    "fernet": "^0.3.3",
+    "idb": "^8.0.3"
+  }
+}

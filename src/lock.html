@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unlock</title>
+    <style>
+        body {
+            background: #1f1f29;
+            color: white;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: sans-serif;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            background: #2a2a35;
+            border: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="title">Loading...</h2>
+
+    <input type="password" id="pinInput" placeholder="Enter PIN">
+    <input type="password" id="confirmPinInput" placeholder="Confirm PIN" style="display:none;">
+
+    <button id="actionBtn">...</button>
+    <script src="lock.js"></script>
+</body>
+</html>

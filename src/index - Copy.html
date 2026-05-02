@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Manager</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://cdn.jsdelivr.net/npm/electron@23 preload.js">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1f1f29;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgb(58, 62, 75);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #c3caec;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            background: #2a2a35;
+            color: #e0e0e0;
+            border: 1px solid #444;
+        }
+        button {
+            background: #3a3a45;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+            margin-top: 12px;
+        }
+        button:hover {
+            background: #4a4a55;
+        }
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #b8b8b8;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+        li {
+            background: #30333f;
+            color: #ececec;
+            padding: 12px;
+            margin: 8px 0;
+        }
+        .password-list {
+            flex: 1;
+            max-width: 300px;
+            background: #2a2a35;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .form-container {
+            flex: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="password-list">
+            <h2>Saved Passwords</h2>
+            <ul id="passwordList"></ul>
+        </div>
+        <div class="form-container">
+            <h1>Password Manager</h1>
+            <input type="text" id="service" placeholder="Service">
+            <input type="password" id="password" placeholder="Password">
+            <button id="addPasswordButton">Add Password</button>
+            <label for="search">Search Service:</label>
+            <input type="text" id="search">
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

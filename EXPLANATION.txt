@@ -1,0 +1,14 @@
+src/index.html
+This is the HTML file for the user interface. It defines the structure and layout of the Password Manager application, including input fields for adding passwords, buttons to trigger actions, and an area to display the list of passwords. The Content-Security-Policy ensures that scripts are only loaded from the current origin or a CDN.
+
+src/preload.js
+This file is responsible for exposing Node.js APIs and Electron's IPCRenderer module to the renderer process (JavaScript running in the browser). It sets up the necessary context isolation to prevent direct access to Node.js APIs from the renderer. The init function initializes any required resources or configurations when the preload script runs.
+
+src/renderer.js
+This file handles user interactions within the renderer process. It communicates with the main process using Electron's IPC mechanism to add new passwords and fetch updates. The file also defines functions for adding passwords, searching for passwords, and displaying them in the list. The search functionality filters the displayed passwords based on user input.
+
+main.js
+This is the entry point of the Electron application. It sets up the main window using the BrowserWindow API and loads the HTML file for the user interface. It also registers event listeners to handle communication from the renderer process, such as adding new passwords. The main process manages interactions with external files (e.g., reading/writing passwords) and handles encryption/decryption of passwords.
+
+package.json
+This is the configuration file for the npm package. It specifies the project name, version, scripts, dependencies, and other metadata about the application. The main field points to the entry point of the Electron application
